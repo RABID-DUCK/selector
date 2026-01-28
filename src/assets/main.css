@@ -1,35 +1,79 @@
-@import './base.css';
-
-#app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  font-weight: normal;
+*, *::before, *::after {
+    box-sizing: border-box;
 }
 
-a,
-.green {
-  text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
-}
-
-@media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
-  }
-}
-
-@media (min-width: 1024px) {
-  body {
+.selected-items-wrapper, .items-list-wrapper {
     display: flex;
-    place-items: center;
-  }
+    justify-content: space-between;
+}
 
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
-  }
+.selected-right-wrapper {
+    border: 1px solid black;
+    width: 400px;
+    padding: 10px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.select-left-wrapper {
+    padding: 10px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.select-left-wrap {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid black;
+    width: 400px;
+}
+
+.quantity {
+    margin: 10px 50%;
+    width: 100px;
+}
+
+.items-list-wrapper {
+    gap: 16px;
+    margin-top: 40px;
+}
+
+.items-left, .items-right {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid black;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.item {
+    border: 1px solid black;
+    padding: 10px;
+    border-radius: 6px;
+    max-width: 100px;
+    text-align: center;
+    height: 40px;
+}
+
+.item-in-list {
+    cursor: pointer;
+}
+
+.active {
+    outline: 3px solid green;
+}
+
+@media (max-width: 880px) {
+    .selected-items-wrapper, .items-list-wrapper {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .select-left-wrapper, .selected-right-wrapper, .select-left-wrap {
+        width: 100%;
+        max-width: 100%;
+    }
 }
